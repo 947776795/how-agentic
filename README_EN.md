@@ -67,6 +67,7 @@ The manuscript and companion code are organized separately so each chapter can b
 
 - **Local Execution**: Open the target chapter folder and follow its `README.md` to set up the environment. For chapters requiring shared datasets or assets, download and unpack the unified resource bundle once following [`resources/下载与放置.md`](resources/下载与放置.md).
 - **Cloud Execution (Recommended for GPU Chapters)**: Use the [AutoDL Community Image](https://www.autodl.art/i/datawhalechina/how-agentic/how-agentic-lab-v1.0.1), which pre-packages CPU/API environments, GPU environments for Chapters 5, 8, and 9, and shared assets. See the [AutoDL Environment Guide](deployment/autodl/README.md) for setup instructions, and [AMD Compute Support](deployment/amd/README_EN.md) for AMD Radeon Cloud GPU instances, public template launch, and free Token Factory APIs.
+- **Community Study Tool**: A zero-setup visual learning aid maintained by community contributors. Open the [interactive web demo](https://liu567may.github.io/How-Agentic-Companion/) to step through agent execution alongside live data and source code right in your browser, with source files hosted in the [companion repository](https://github.com/Liu567MAY/How-Agentic-Companion).
 
 ### PDF Download
 
