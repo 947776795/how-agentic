@@ -11,7 +11,7 @@
     />
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/site/how-agentic-favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/site/how-agentic-favicon-192.png" />
-    <link rel="stylesheet" href="../assets/site/styles.css?v=release-5" />
+    <link rel="stylesheet" href="../assets/site/styles.css?v=release-6" />
     <script>
       window.MathJax = {
         tex: {
@@ -29,7 +29,7 @@
     <div class="progress" id="read-progress"></div>
 
     <header class="site-header">
-      <a class="brand" href="#project" aria-label="<!-- BRAND_ARIA -->">
+      <a class="brand" href="#<!-- HOME_SLUG -->" aria-label="<!-- BRAND_ARIA -->">
         <img src="../assets/site/how-agentic-logo.png" width="34" height="34" alt="" />
         <span>How-Agentic</span>
       </a>
@@ -48,17 +48,18 @@
           <button class="search-clear" id="search-clear" type="button" aria-label="<!-- SEARCH_CLEAR_ARIA -->">×</button>
           <div class="search-results" id="search-results" role="region" aria-label="<!-- SEARCH_RESULTS_ARIA -->"></div>
         </label>
-        <div class="language-switch" role="group" aria-label="中文 / English">
-          <span class="language-current" aria-current="true"><!-- LANG_CURRENT_LABEL --></span>
-          <a
-            class="lang-toggle"
-            id="lang-toggle"
-            href="<!-- LANG_SWITCH_HREF -->"
-            data-target-lang="<!-- LANG_SWITCH_TARGET -->"
-            aria-label="<!-- LANG_SWITCH_ARIA -->"
-            title="<!-- LANG_SWITCH_ARIA -->"
-          ><!-- LANG_SWITCH_LABEL --></a>
-        </div>
+        <details class="language-switch" id="language-switch">
+          <summary aria-label="<!-- LANGUAGE_LABEL --> · <!-- LANGUAGE_NAME -->" title="<!-- LANGUAGE_LABEL -->">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 5h12M8 2v3m4 0c-1 5-4 9-10 12M5 8c1 3 3 5 6 7M12 21l5-12 5 12m-8-4h6"/>
+            </svg>
+            <span class="language-name"><!-- LANGUAGE_NAME --></span>
+            <svg class="language-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </summary>
+          <nav class="language-options" aria-label="<!-- LANGUAGE_LABEL -->">
+<!-- LANGUAGE_OPTIONS -->
+          </nav>
+        </details>
         <button class="icon-button" id="theme-toggle" type="button" aria-label="<!-- THEME_ARIA -->">
           <span id="theme-icon">◐</span>
         </button>
@@ -96,9 +97,9 @@
     </main>
 
     <div class="overlay" id="overlay"></div>
-    <script src="../assets/site/chapters.js"></script>
+    <script src="./chapters.js?v=release-4"></script>
     <script src="../assets/site/vendor/highlight/highlight.min.js"></script>
     <script src="../assets/site/vendor/highlight/powershell.min.js"></script>
-    <script src="../assets/site/app.js?v=release-3"></script>
+    <script src="../assets/site/app.js?v=release-4"></script>
   </body>
 </html>

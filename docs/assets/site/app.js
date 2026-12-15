@@ -1,59 +1,54 @@
 const chapters = window.HOW_AGENTIC_CHAPTERS;
-const currentLanguage = window.HOW_AGENTIC_LANGUAGE || "zh";
-const isEn = currentLanguage === "en";
-const UI = isEn
-  ? {
-      searching: "Searching the book…",
-      loading: (title) => `Loading ${title}...`,
-      loadError: "This page could not be loaded.",
-      retry: "Retry",
-      localServerHint: "Please run `python tools/serve.py` to start the local reading server.",
-      networkHint: "Please check your network connection and try again.",
-      tableAria: "Scrollable table",
-      copy: "Copy",
-      copied: "Copied",
-      matchOverview: (g, t) => `Matched ${g} ${g === 1 ? "page" : "pages"} · ${t} ${t === 1 ? "hit" : "hits"}`,
-      noMatches: "No matching results found",
-      partialLoad: (n) => `${n} ${n === 1 ? "chapter" : "chapters"} failed to load; results may be incomplete.`,
-      retryLoad: "Retry",
-      hitCount: (n) => `${n} ${n === 1 ? "hit" : "hits"}`,
-      showMore: (n, rem) => `Show ${n} more (${rem} remaining)`,
-      openVideo: "Open video directly",
-      prevPage: "Previous",
-      nextPage: "Next",
-    }
-  : {
-      searching: "正在检索全书…",
-      loading: (title) => `正在载入《${title}》...`,
-      loadError: "这一页暂时没有加载成功。",
-      retry: "重新加载",
-      localServerHint: "请使用 python tools/serve.py 启动本地阅读服务。",
-      networkHint: "请检查网络后重试。",
-      tableAria: "表格，可横向滚动",
-      copy: "复制",
-      copied: "已复制",
-      matchOverview: (g, t) => `全书匹配 ${g} 个章节／页面 · ${t} 处`,
-      noMatches: "全书未找到匹配内容",
-      partialLoad: (n) => `${n} 个章节暂时未载入，结果可能不完整。`,
-      retryLoad: "重试载入",
-      hitCount: (n) => `${n} 处`,
-      showMore: (n, rem) => `再显示 ${n} 处（剩余 ${rem} 处）`,
-      openVideo: "直接打开录像",
-      prevPage: "上一篇",
-      nextPage: "下一篇",
-    };
-const langToggle = document.querySelector("#lang-toggle");
-if (langToggle) {
-  langToggle.addEventListener("click", () => {
-    const targetLang = langToggle.dataset.targetLang;
-    if (targetLang) localStorage.setItem("ha-lang", targetLang);
-  });
+const currentLanguage = window.HOW_AGENTIC_LANGUAGE;
+const homeSlug = Object.keys(chapters)[0];
+const UI = window.HOW_AGENTIC_UI;
+function formatMessage(message, values) {
+  return message.replace(/{(\w+)}/g, (_, key) => values[key]);
 }
-function updateLangToggle(slug) {
-  if (!langToggle) return;
-  const targetLang = langToggle.dataset.targetLang || (isEn ? "zh" : "en");
-  langToggle.setAttribute("href", `../${targetLang}/#${slug}`);
+
+const languageSwitch = document.querySelector("#language-switch");
+const languageButton = languageSwitch.querySelector("summary");
+const languageLinks = [...languageSwitch.querySelectorAll("a[data-language]")];
+
+function updateLanguageLinks(slug) {
+  for (const link of languageLinks) {
+    const pages = link.dataset.pages.split(" ");
+    const translated = pages.includes(slug);
+    link.href = '../' + link.dataset.language + '/#' + (translated ? slug : pages[0]);
+    link.querySelector("small").hidden = translated;
+  }
 }
+
+languageSwitch.addEventListener("click", event => {
+  const link = event.target.closest("a[data-language]");
+  if (!link) return;
+  languageSwitch.open = false;
+  if (link.dataset.language === currentLanguage) {
+    event.preventDefault();
+    languageButton.focus();
+  }
+  try { localStorage.setItem("ha-lang", link.dataset.language); } catch {}
+});
+languageSwitch.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    languageSwitch.open = false;
+    languageButton.focus();
+  }
+  if (!["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
+  event.preventDefault();
+  languageSwitch.open = true;
+  const index = languageLinks.indexOf(event.target);
+  const last = languageLinks.length - 1;
+  if (event.key === "Home") languageLinks[0].focus();
+  if (event.key === "End") languageLinks[last].focus();
+  if (event.key === "ArrowDown") languageLinks[index === last ? 0 : index + 1].focus();
+  if (event.key === "ArrowUp") languageLinks[index <= 0 ? last : index - 1].focus();
+});
+function closeLanguageSwitch(event) {
+  if (!languageSwitch.contains(event.target)) languageSwitch.open = false;
+}
+document.addEventListener("click", closeLanguageSwitch);
+document.addEventListener("focusin", closeLanguageSwitch);
 
 const article = document.querySelector("#article");
 const tocList = document.querySelector("#toc-list");
@@ -91,12 +86,13 @@ function getMarkdown(slug) {
 }
 
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-const savedTheme = localStorage.getItem("ha-theme");
+let savedTheme;
+try { savedTheme = localStorage.getItem("ha-theme"); } catch {}
 document.documentElement.classList.toggle("dark", savedTheme ? savedTheme === "dark" : prefersDark);
 
 document.querySelector("#theme-toggle").addEventListener("click", () => {
   const isDark = document.documentElement.classList.toggle("dark");
-  localStorage.setItem("ha-theme", isDark ? "dark" : "light");
+  try { localStorage.setItem("ha-theme", isDark ? "dark" : "light"); } catch {}
 });
 
 document.querySelector("#menu-toggle").addEventListener("click", openMenu);
@@ -126,7 +122,7 @@ searchInput.addEventListener("input", () => {
   searchSequence += 1;
   const query = searchInput.value.trim();
   renderMarkdown(currentMarkdown, query);
-  searchResults.innerHTML = query ? `<div class="search-empty">${UI.searching}</div>` : "";
+  searchResults.innerHTML = query ? `<div class="search-empty">${escapeHtml(UI.searching)}</div>` : "";
   syncSearchState();
   if (query) searchTimer = setTimeout(() => buildSearchResults(query), 150);
 });
@@ -189,13 +185,13 @@ function syncSearchState() {
 function getSlug() {
   const hash = decodeURIComponent(window.location.hash.replace("#", ""));
   const slug = hash.split(":")[0];
-  return chapters[slug] ? slug : "project";
+  return Object.hasOwn(chapters, slug) ? slug : homeSlug;
 }
 
 async function loadFromHash() {
   const hash = decodeURIComponent(window.location.hash.replace("#", ""));
   const [slugFromHash, headingFromHash = ""] = hash.split(":");
-  if (hash && !chapters[slugFromHash]) {
+  if (hash && !Object.hasOwn(chapters, slugFromHash) && renderedSlug) {
     scrollToHeading(hash);
     closeMenu();
     return;
@@ -214,10 +210,10 @@ async function loadFromHash() {
   currentSlug = slug;
   closeMenu();
   setActiveChapter(slug);
-  updateLangToggle(slug);
+  updateLanguageLinks(slug);
   document.body.classList.toggle("show-hero", slug === "readme");
   renderedSlug = "";
-  article.innerHTML = `<div class="loading">${escapeHtml(UI.loading(chapters[slug].title))}</div>`;
+  article.innerHTML = `<div class="loading">${escapeHtml(formatMessage(UI.loading, { title: chapters[slug].title }))}</div>`;
 
   try {
     const markdown = await getMarkdown(slug);
@@ -236,7 +232,7 @@ async function loadFromHash() {
     article.focus({ preventScroll: true });
   } catch (error) {
     if (sequence !== loadSequence) return;
-    article.innerHTML = `<div class="empty-state"><p>${UI.loadError}</p><button type="button" id="retry-document">${UI.retry}</button><p class="load-detail">${location.protocol === "file:" ? UI.localServerHint : UI.networkHint}</p></div>`;
+    article.innerHTML = `<div class="empty-state"><p>${escapeHtml(UI.loadError)}</p><button type="button" id="retry-document">${escapeHtml(UI.retry)}</button><p class="load-detail">${location.protocol === "file:" ? escapeHtml(UI.localServerHint) : escapeHtml(UI.networkHint)}</p></div>`;
     document.querySelector("#retry-document").addEventListener("click", loadFromHash);
     if (tocList) tocList.innerHTML = "";
   }
@@ -496,7 +492,7 @@ function tableToHtml(rows) {
   const head = cells[0];
   // The Markdown scanner has already removed the separator row.
   const body = cells.slice(1);
-  return `<div class="table-scroll" tabindex="0" role="region" aria-label="${UI.tableAria}"><table><thead><tr>${head.map((cell) => `<th scope="col">${inline(cell)}</th>`).join("")}</tr></thead><tbody>${body
+  return `<div class="table-scroll" tabindex="0" role="region" aria-label="${escapeHtml(UI.tableAria)}"><table><thead><tr>${head.map((cell) => `<th scope="col">${inline(cell)}</th>`).join("")}</tr></thead><tbody>${body
     .map((row) => `<tr>${row.map((cell) => `<td>${inline(cell)}</td>`).join("")}</tr>`)
     .join("")}</tbody></table></div>`;
 }
@@ -691,11 +687,11 @@ async function buildSearchResults(query) {
   const total = groups.reduce((sum, chapter) => sum + chapter.hits.length, 0);
   const failed = index.filter(chapter => chapter.failed).length;
   searchResults.innerHTML = `<div class="search-overview" role="status">${total ?
-    UI.matchOverview(groups.length, total) : UI.noMatches}</div>`;
+    escapeHtml(formatMessage(UI.matchOverview, { pages: groups.length, hits: total })) : escapeHtml(UI.noMatches)}</div>`;
   if (failed) {
     const warning = document.createElement("div");
     warning.className = "search-empty";
-    warning.textContent = UI.partialLoad(failed);
+    warning.textContent = formatMessage(UI.partialLoad, { count: failed });
     const retry = document.createElement("button");
     retry.className = "search-more";
     retry.type = "button";
@@ -712,7 +708,7 @@ async function buildSearchResults(query) {
     details.open = group.slug === openSlug;
     const chapterNumber = group.slug.match(/^chapter(\d+)$/)?.[1];
     const title = chapters[group.slug].title;
-    details.innerHTML = `<summary><span>${escapeHtml(title)}</span><small>${UI.hitCount(group.hits.length)}</small></summary>`;
+    details.innerHTML = `<summary><span>${escapeHtml(title)}</span><small>${escapeHtml(formatMessage(UI.hitCount, { count: group.hits.length }))}</small></summary>`;
     const results = document.createElement("div");
     const more = document.createElement("button");
     more.type = "button";
@@ -736,7 +732,7 @@ async function buildSearchResults(query) {
         results.append(button);
       }
       shown += next.length;
-      more.textContent = UI.showMore(Math.min(8, group.hits.length - shown), group.hits.length - shown);
+      more.textContent = formatMessage(UI.showMore, { count: Math.min(8, group.hits.length - shown), remaining: group.hits.length - shown });
       more.hidden = shown >= group.hits.length;
     };
     more.addEventListener("click", showMore);
@@ -764,10 +760,9 @@ function typesetMath() {
 
 function rewritePath(path) {
   if (/^(?:https?:|mailto:|data:|tel:)/i.test(path) || path.startsWith("#")) return path;
-  const chapter = chapters[currentSlug] || chapters.project;
-  const language = window.HOW_AGENTIC_LANGUAGE || "zh";
+  const chapter = chapters[currentSlug] || chapters[homeSlug];
   // Resolve against the repository layout, then map docs/ onto the deployed site.
-  const logicalRoot = `https://source.invalid/docs/${language}/`;
+  const logicalRoot = `https://source.invalid/docs/${currentLanguage}/`;
   const source = chapter.source ? new URL(chapter.source, "https://source.invalid/") : new URL(chapter.file, logicalRoot);
   const target = new URL(path, source);
   for (const [slug, entry] of Object.entries(chapters)) {
@@ -900,11 +895,10 @@ function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-if (!window.location.hash) {
-  window.location.hash = "project";
-} else {
-  loadFromHash();
+if (!Object.hasOwn(chapters, window.location.hash.slice(1).split(":")[0])) {
+  history.replaceState(null, "", "#" + homeSlug);
 }
+loadFromHash();
 
 buildCourseOutline();
 
@@ -913,5 +907,5 @@ function updatePagination(slug) {
   const index = entries.findIndex(([id]) => id === slug);
   const nav = document.querySelector("#chapter-pagination");
   nav.innerHTML = [index > 0 ? entries[index - 1] : null, index < entries.length - 1 ? entries[index + 1] : null]
-    .map((item, side) => item ? `<a class="${side ? "next-page" : "previous-page"}" href="#${item[0]}"><small>${side ? UI.nextPage : UI.prevPage}</small><span>${escapeHtml(item[1].title)}</span></a>` : '<span></span>').join("");
+    .map((item, side) => item ? `<a class="${side ? "next-page" : "previous-page"}" href="#${item[0]}"><small>${side ? escapeHtml(UI.nextPage) : escapeHtml(UI.prevPage)}</small><span>${escapeHtml(item[1].title)}</span></a>` : '<span></span>').join("");
 }

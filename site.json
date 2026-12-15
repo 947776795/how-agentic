@@ -3,6 +3,7 @@
   "languages": {
     "zh": {
       "label": "简体中文",
+      "html_lang": "zh-CN",
       "published": true
     },
     "en": {
