@@ -97,6 +97,10 @@
 
 具体投稿约定与参与方式见[下篇导读](docs/zh/part02/introduction.md)与[贡献指南](CONTRIBUTING.md)。
 
+### 🌍 多语言贡献 · Translations
+
+- 🇹🇷 **土耳其语（Türkçe）**：[翻译中](https://github.com/datawhalechina/how-agentic/issues/15)
+
 ### 特别感谢
 
 最后，特别感谢以下组织与伙伴对本项目的大力支持（排名不分先后）：

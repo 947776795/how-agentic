@@ -97,6 +97,10 @@ As a continuously evolving open-source handbook, we welcome every learner and bu
 
 See the [Part II Guide](docs/en/part02/introduction.md) and [Contributing Guide](CONTRIBUTING.md) for submission conventions and details.
 
+### 🌍 Translations
+
+- 🇹🇷 **Turkish (Türkçe)** — [Translation in progress](https://github.com/datawhalechina/how-agentic/issues/15)
+
 ### Special Thanks
 
 Finally, we extend our sincere thanks to the following organizations and partners for their generous support (in no particular order):
