@@ -6,7 +6,7 @@ The text explains concepts and design rationale, while the companion code provid
 
 Chapter 1 writes an agent loop directly in Python so you can observe every model call and tool execution clearly. Chapters 2 through 4 build upon the same loop, gradually introducing tool governance, context assembly, knowledge retrieval, and memory mechanisms. Every chapter preserves a self-contained implementation and independent dependency setup, so you can install and run any chapter without having run the previous one first.
 
-When practicing, start by running the chapter's main case and compare the model's inputs, issued tool calls, and returned results against the text. Once you move into the chapter's focused experiments, change one condition at a time and observe how system behavior shifts.
+When practicing, start by running the chapter's main case and compare the model's inputs, issued tool calls, and returned results against the text. Once you move into the chapter's focused experiments, change one condition at a time and observe how system behavior shifts. If you prefer a visual walkthrough before running code locally, you can also explore the community-contributed [interactive web demo](https://liu567may.github.io/How-Agentic-Companion/) ([companion repository](https://github.com/Liu567MAY/How-Agentic-Companion)) to step through execution data and source code directly in your browser.
 
 ## Before You Run
 
