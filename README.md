@@ -67,6 +67,7 @@
 
 - **本地运行**：进入对应章节目录，按 `README.md` 配置环境即可。若章节需要外部素材与数据，按 [`resources/下载与放置.md`](resources/下载与放置.md) 下载放置一次资源包，供多章共用。
 - **云端运行（推荐 GPU 章节）**：可直接使用 [AutoDL 社区镜像](https://www.autodl.art/i/datawhalechina/how-agentic/how-agentic-lab-v1.0.1)，已预置 CPU/API 环境、第 5、8、9 章 GPU 环境及共用资源包，开机与使用步骤见[AutoDL 环境说明](deployment/autodl/README.md)。AMD Radeon Cloud（W7900D 48GB 容器 + 每日免费 Token Factory 在线模型）注册、积分兑换与公共模板使用流程见[AMD 算力支持](deployment/amd/README.md)。
+- **社区配套导读与交互演示（第 1～4 章）**：打开[在线演示](https://liu567may.github.io/How-Agentic-Companion/)，无需运行代码即可逐步查看旅行助手的模拟执行过程，对照每一步的数据和源码。想了解代码如何逐章演进，可在[配套仓库](https://github.com/Liu567MAY/How-Agentic-Companion)阅读分节导读，使用 Git 标签切换章节版本，用 `git diff` 对比代码变化。
 
 ### PDF 版本下载
 
