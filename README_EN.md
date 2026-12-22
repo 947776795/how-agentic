@@ -97,6 +97,10 @@ As a continuously evolving open-source handbook, we welcome every learner and bu
 
 See the [Part II Guide](docs/en/part02/introduction.md) and [Contributing Guide](CONTRIBUTING.md) for submission conventions and details.
 
+### 🧩 Community Contributors
+
+- [Guoyi Liu - Content Contributor](https://github.com/Liu567MAY) (Nanjing Vocational University of Industry Technology, Community Study Tool)
+
 ### 🌍 Translations
 
 - 🇹🇷 **Turkish (Türkçe)** — [Translation in progress](https://github.com/datawhalechina/how-agentic/issues/15)

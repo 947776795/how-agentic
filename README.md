@@ -97,7 +97,11 @@
 
 具体投稿约定与参与方式见[下篇导读](docs/zh/part02/introduction.md)与[贡献指南](CONTRIBUTING.md)。
 
-### 🌍 多语言贡献 · Translations
+### 🧩 社区贡献者
+
+- [刘国义-内容贡献者](https://github.com/Liu567MAY)（南京工业职业技术大学，社区学习工具）
+
+### 🌍 多语言贡献
 
 - 🇹🇷 **土耳其语（Türkçe）**：[翻译中](https://github.com/datawhalechina/how-agentic/issues/15)
 
