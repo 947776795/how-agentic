@@ -1,0 +1,16 @@
+{
+  "executionEnvironments": [
+    {
+      "root": "code/chapter02",
+      "extraPaths": ["./code/chapter02/travel_assistant"]
+    },
+    {
+      "root": "code/chapter03",
+      "extraPaths": ["./code/chapter03/travel_assistant"]
+    },
+    {
+      "root": "code/chapter04",
+      "extraPaths": ["./code/chapter04/travel_assistant"]
+    }
+  ]
+}
